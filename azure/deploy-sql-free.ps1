@@ -1,10 +1,9 @@
 $ErrorActionPreference = "Stop"
 # Run only after reviewing the resource configuration and cost.
 if ([string]::IsNullOrWhiteSpace($env:COURSE_SUBSCRIPTION)) { throw "Set COURSE_SUBSCRIPTION" }
-if ([string]::IsNullOrWhiteSpace($env:COURSE_ADMIN_ID)) { throw "Set COURSE_ADMIN_ID" }
-if ([string]::IsNullOrWhiteSpace($env:COURSE_ADMIN_NAME)) { throw "Set COURSE_ADMIN_NAME" }
 if ([string]::IsNullOrWhiteSpace($env:COURSE_CLIENT_IP)) { throw "Set COURSE_CLIENT_IP" }
 if ([string]::IsNullOrWhiteSpace($env:COURSE_GROUP)) { throw "Set COURSE_GROUP" }
+if ([string]::IsNullOrWhiteSpace($env:COURSE_SQL_PASSWORD)) { throw "Set COURSE_SQL_PASSWORD" }
 if ([string]::IsNullOrWhiteSpace($env:COURSE_SQL_SERVER)) { throw "Set COURSE_SQL_SERVER" }
 & az group create `
   --name $env:COURSE_GROUP `
@@ -16,10 +15,8 @@ if ($LASTEXITCODE -ne 0) { throw "Azure CLI operation failed" }
   --resource-group $env:COURSE_GROUP `
   --name $env:COURSE_SQL_SERVER `
   --location francecentral `
-  --enable-ad-only-auth `
-  --external-admin-principal-type User `
-  --external-admin-name $env:COURSE_ADMIN_NAME `
-  --external-admin-sid $env:COURSE_ADMIN_ID `
+  --admin-user luminaquantadmin `
+  --admin-password $env:COURSE_SQL_PASSWORD `
   --subscription $env:COURSE_SUBSCRIPTION `
   --output none
 if ($LASTEXITCODE -ne 0) { throw "Azure CLI operation failed" }

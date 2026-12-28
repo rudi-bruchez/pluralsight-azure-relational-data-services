@@ -2,10 +2,9 @@
 set -euo pipefail
 # Run only after reviewing the resource configuration and cost.
 : "${COURSE_SUBSCRIPTION:?Set COURSE_SUBSCRIPTION}"
-: "${COURSE_ADMIN_ID:?Set COURSE_ADMIN_ID}"
-: "${COURSE_ADMIN_NAME:?Set COURSE_ADMIN_NAME}"
 : "${COURSE_CLIENT_IP:?Set COURSE_CLIENT_IP}"
 : "${COURSE_GROUP:?Set COURSE_GROUP}"
+: "${COURSE_SQL_PASSWORD:?Set COURSE_SQL_PASSWORD}"
 : "${COURSE_SQL_SERVER:?Set COURSE_SQL_SERVER}"
 az group create \
   --name "$COURSE_GROUP" \
@@ -16,10 +15,8 @@ az sql server create \
   --resource-group "$COURSE_GROUP" \
   --name "$COURSE_SQL_SERVER" \
   --location francecentral \
-  --enable-ad-only-auth \
-  --external-admin-principal-type User \
-  --external-admin-name "$COURSE_ADMIN_NAME" \
-  --external-admin-sid "$COURSE_ADMIN_ID" \
+  --admin-user luminaquantadmin \
+  --admin-password "$COURSE_SQL_PASSWORD" \
   --subscription "$COURSE_SUBSCRIPTION" \
   --output none
 az sql db create \

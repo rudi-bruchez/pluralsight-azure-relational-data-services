@@ -15,7 +15,7 @@ Install the Azure CLI (the course uses 2.92.0), sign in with `az login`, and che
 | `COURSE_SUBSCRIPTION` | Azure subscription ID or name |
 | `COURSE_GROUP` | Dedicated resource group |
 | `COURSE_SQL_SERVER` | Globally unique logical-server name |
-| `COURSE_ADMIN_NAME`, `COURSE_ADMIN_ID` | Microsoft Entra user principal name and object ID (`az ad signed-in-user show`) |
+| `COURSE_SQL_PASSWORD` | Password for the SQL administrator login, `luminaquantadmin`; never commit it |
 | `COURSE_CLIENT_IP` | Current public IPv4 address of your client |
 | `COURSE_PG_SERVER` | Available PostgreSQL server name |
 | `COURSE_PG_PASSWORD` | Temporary provisioning password; never commit it |
@@ -28,7 +28,7 @@ Bash: `export COURSE_GROUP=my-group`. PowerShell: `$env:COURSE_GROUP = 'my-group
 
 | Operation | Scripts | Cost |
 | --- | --- | --- |
-| Free SQL server and database, Entra administrator, one-IP firewall rule | `deploy-sql-free` | Azure SQL Database free offer, auto-pause at the free limit |
+| Free SQL server and database, SQL administrator login, one-IP firewall rule | `deploy-sql-free` | Azure SQL Database free offer, auto-pause at the free limit |
 | Separate SQL recovery source | `deploy-sql-recovery` | Billable |
 | PostgreSQL 18 with zonal resiliency | `deploy-postgres` | Billable; the resource group must exist |
 | Azure SQL point-in-time restore | `restore-sql` | Billable target; the source is `LuminaQuantRecoveryLab` |
@@ -45,4 +45,13 @@ Review the price of every billable resource in your region before you create it,
 5. Restore to the recorded point with the matching restore script, reconnect to the new resource and run `validate_*.sql`. With the marker recovered: 100,001 rows and a total of 5001207.
 6. Fill in `demo/recovery-report.md` with your own timestamps.
 
-Use `sqlcmd` (Go version) with Microsoft Entra authentication and `-b` for Azure SQL, and `psql -v ON_ERROR_STOP=1` with `sslmode=verify-full` for PostgreSQL.
+For Azure SQL, use `sqlcmd` (Go version) with `-b` and the SQL login `luminaquantadmin`, as in the videos. It reads the password from `SQLCMDPASSWORD`, so the password stays off the command line:
+
+```powershell
+$env:SQLCMDPASSWORD = Read-Host 'SQL admin password' -AsSecureString | ConvertFrom-SecureString -AsPlainText
+sqlcmd -S "$env:COURSE_SQL_SERVER.database.windows.net" -d LuminaQuantFree -U luminaquantadmin -b -i demo/sqlserver.sql
+```
+
+The SQL login keeps the demo simple. In production, prefer Microsoft Entra authentication.
+
+For PostgreSQL, use `psql -v ON_ERROR_STOP=1` with `sslmode=verify-full`.
