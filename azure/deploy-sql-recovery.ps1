@@ -11,7 +11,7 @@ if ([string]::IsNullOrWhiteSpace($env:COURSE_SQL_SERVER)) { throw "Set COURSE_SQ
   --family Gen5 `
   --capacity 2 `
   --compute-model Provisioned `
-  --zone-redundant true `
+  --zone-redundant false `
   --backup-storage-redundancy Zone `
   --subscription $env:COURSE_SUBSCRIPTION `
   --output none

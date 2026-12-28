@@ -10,6 +10,7 @@ if ([string]::IsNullOrWhiteSpace($env:COURSE_SQL_SERVER)) { throw "Set COURSE_SQ
   --name LuminaQuantRecoveryLab `
   --dest-name LuminaQuantRecovered `
   --time $env:COURSE_RESTORE_UTC `
+  --zone-redundant false `
   --subscription $env:COURSE_SUBSCRIPTION `
   --output none
 if ($LASTEXITCODE -ne 0) { throw "Azure CLI operation failed" }

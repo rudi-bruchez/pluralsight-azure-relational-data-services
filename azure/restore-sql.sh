@@ -10,6 +10,7 @@ az sql db restore \
   --server "$COURSE_SQL_SERVER" \
   --name LuminaQuantRecoveryLab \
   --dest-name LuminaQuantRecovered \
+  --zone-redundant false \
   --time "$COURSE_RESTORE_UTC" \
   --subscription "$COURSE_SUBSCRIPTION" \
   --output none

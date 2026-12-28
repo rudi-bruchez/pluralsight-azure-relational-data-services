@@ -12,7 +12,7 @@ az sql db create \
   --family Gen5 \
   --capacity 2 \
   --compute-model Provisioned \
-  --zone-redundant true \
+  --zone-redundant false \
   --backup-storage-redundancy Zone \
   --subscription "$COURSE_SUBSCRIPTION" \
   --output none
